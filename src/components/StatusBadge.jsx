@@ -12,5 +12,5 @@ export default function StatusBadge({ invitation, response }) {
   if (status === 'not-attending') {
     return <span className="badge badge-not-attending">Not Attending</span>;
   }
-  return <span className="badge badge-awaiting">Awaiting RSVP</span>;
+  return <span className="badge badge-awaiting">Awaiting Response</span>;
 }

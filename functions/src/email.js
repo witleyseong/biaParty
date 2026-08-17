@@ -30,7 +30,7 @@ function wrapEmail(title, bodyHtml) {
             </tr>
             <tr>
               <td style="padding:16px 24px;background:#faf6ec;text-align:center;font-size:12px;color:#5a5a4f;">
-                Sent automatically by the Bia Party RSVP website.
+                Sent automatically by Bia's Birthday Party website.
               </td>
             </tr>
           </table>
@@ -72,12 +72,12 @@ export function buildGuestEmailHtml({ dear, childName, attending, sandwich, brea
     <p style="font-size:15px;margin-top:20px;">Lots of Love,<br/><strong>Bia</strong></p>
   `;
 
-  return wrapEmail("Bia's Birthday Party RSVP Confirmation", body);
+  return wrapEmail("Bia's Birthday Party – Your Response", body);
 }
 
 export function buildAdminEmailHtml({ childName, parentName, parentEmail, attending, sandwich, bread, crisps, allergies, submittedAtText }) {
   const body = `
-    <p style="font-size:15px;margin:0 0 16px;font-weight:700;">New RSVP received</p>
+    <p style="font-size:15px;margin:0 0 16px;font-weight:700;">New response received</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
       ${detailRow('Child', childName)}
       ${detailRow('Parent / Guardian', parentName)}
@@ -91,5 +91,5 @@ export function buildAdminEmailHtml({ childName, parentName, parentEmail, attend
     </table>
   `;
 
-  return wrapEmail(`New RSVP - ${childName}`, body);
+  return wrapEmail(`New Response – ${childName}`, body);
 }

@@ -325,7 +325,7 @@ export default function AdminDashboard() {
             </div>
             <p>
               Are you sure you want to delete the invitation for <strong>{deleteTarget.childName}</strong>? This
-              will also remove their RSVP response. This cannot be undone.
+              will also remove their response. This cannot be undone.
             </p>
             <div className="modal-actions">
               <button type="button" className="btn btn-secondary" onClick={() => setDeleteTarget(null)}>Cancel</button>

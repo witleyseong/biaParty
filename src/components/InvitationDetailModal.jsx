@@ -22,7 +22,7 @@ export default function InvitationDetailModal({ invitation, response, onClose, o
   }
 
   function copyLoginDetails() {
-    const message = `🎉 Bia's Birthday Party\n\nYou're invited!\n\nPlease RSVP here:\n\n${SITE_URL}\n\nFirst Name: ${invitation.login}\nPIN: ${invitation.pin}`;
+    const message = `🎉 Bia's Birthday Party\n\nYou're invited!\n\nPlease let us know if you can make it:\n\n${SITE_URL}\n\nFirst Name: ${invitation.login}\nPIN: ${invitation.pin}`;
     copy(message, 'details');
   }
 
@@ -57,7 +57,7 @@ export default function InvitationDetailModal({ invitation, response, onClose, o
         </div>
 
         <div className="detail-section">
-          <h3>RSVP Response</h3>
+          <h3>Guest Response</h3>
           {response ? (
             <dl className="invite-detail" style={{ margin: 0 }}>
               <dt>Attending</dt>
@@ -80,7 +80,7 @@ export default function InvitationDetailModal({ invitation, response, onClose, o
               <dd>{formatTimestamp(response.updatedAt)}</dd>
             </dl>
           ) : (
-            <p className="hint">No RSVP response yet.</p>
+            <p className="hint">No response yet.</p>
           )}
         </div>
 

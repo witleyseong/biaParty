@@ -160,12 +160,12 @@ export default function InvitationFormModal({ invitation, onClose, onSaved }) {
           </div>
 
           <div className="field">
-            <label htmlFor="rsvpText">RSVP Text</label>
+            <label htmlFor="rsvpText">Extra Note (optional)</label>
             <textarea id="rsvpText" value={form.rsvpText} onChange={(e) => setField('rsvpText', e.target.value)} placeholder="Optional extra note shown on the invitation" />
           </div>
 
           <div className="field">
-            <label htmlFor="rsvpBy">RSVP By</label>
+            <label htmlFor="rsvpBy">Respond By</label>
             <input id="rsvpBy" type="date" value={form.rsvpBy} onChange={(e) => setField('rsvpBy', e.target.value)} />
           </div>
 

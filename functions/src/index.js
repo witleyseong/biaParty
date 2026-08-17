@@ -195,7 +195,7 @@ export const submitRsvp = onCall(
       await resend.emails.send({
         from: fromEmail,
         to: normalizedEmail,
-        subject: "Bia's Birthday Party RSVP Confirmation",
+        subject: "Bia's Birthday Party – Your Response Confirmation",
         html: buildGuestEmailHtml({
           dear: invitationData.dear,
           childName: invitationData.childName,
@@ -210,7 +210,7 @@ export const submitRsvp = onCall(
       await resend.emails.send({
         from: fromEmail,
         to: adminEmail,
-        subject: `New RSVP - ${invitationData.childName}`,
+        subject: `New Response – ${invitationData.childName}`,
         html: buildAdminEmailHtml({
           childName: invitationData.childName,
           parentName: invitationData.parentName,

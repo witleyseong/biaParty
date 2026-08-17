@@ -112,7 +112,8 @@
   font-size: 1rem;
   padding: 0.95rem 1.5rem;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    opacity var(--transition-fast), background var(--transition-fast);
   min-height: 52px;
 }
 
@@ -127,13 +128,14 @@
 }
 
 .btn-primary {
-  background: var(--jungle-green);
+  background: var(--gradient-primary);
   color: var(--white);
-  box-shadow: 0 6px 16px rgba(47, 158, 86, 0.35);
+  box-shadow: 0 8px 20px rgba(26, 107, 60, 0.32);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--jungle-green-dark);
+  box-shadow: 0 10px 24px rgba(26, 107, 60, 0.4);
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
@@ -144,11 +146,17 @@
 
 .btn-secondary:hover:not(:disabled) {
   border-color: var(--jungle-green);
+  background: var(--jungle-green-light);
 }
 
 .btn-danger {
   background: var(--danger);
   color: var(--white);
+  box-shadow: 0 8px 18px rgba(217, 72, 58, 0.28);
+}
+
+.btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
 }
 
 .btn-block {
@@ -199,6 +207,7 @@
   background: #fffdf9;
   font-family: inherit;
   color: var(--ink);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .field input:focus,
@@ -206,6 +215,7 @@
 .field textarea:focus {
   border-color: var(--jungle-green);
   outline: none;
+  box-shadow: 0 0 0 4px rgba(47, 162, 90, 0.12);
 }
 
 .field textarea {
@@ -256,7 +266,8 @@
 }
 
 .option-card {
-  border: 2px solid #e5ddd0;
+  position: relative;
+  border: 2px solid #ebe4d8;
   background: var(--white);
   border-radius: var(--radius-md);
   padding: 1rem 0.75rem;
@@ -264,7 +275,8 @@
   cursor: pointer;
   font-weight: 700;
   color: var(--ink);
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  transition: border-color var(--transition-fast), background var(--transition-fast),
+    transform var(--transition-fast), box-shadow var(--transition-fast);
   min-height: 56px;
   display: flex;
   align-items: center;
@@ -273,6 +285,8 @@
 
 .option-card:hover {
   border-color: var(--jungle-green);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
 }
 
 .option-card:active {
@@ -286,6 +300,23 @@
   box-shadow: 0 0 0 3px rgba(47, 158, 86, 0.15);
 }
 
+.option-card.selected::after {
+  content: '✓';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--jungle-green);
+  color: var(--white);
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(26, 107, 60, 0.35);
+}
+
 .option-card.attend-yes.selected {
   border-color: var(--jungle-green);
   background: var(--jungle-green-light);
@@ -295,6 +326,11 @@
   border-color: var(--danger);
   background: var(--danger-bg);
   color: var(--danger);
+}
+
+.option-card.attend-no.selected::after {
+  background: var(--danger);
+  box-shadow: 0 2px 6px rgba(217, 72, 58, 0.35);
 }
 
 .option-card-emoji {
@@ -411,13 +447,14 @@
 
 .child-pill {
   display: inline-block;
-  background: var(--jungle-orange);
+  background: var(--gradient-warm);
   color: var(--white);
   font-weight: 800;
-  padding: 0.5rem 1.1rem;
+  padding: 0.55rem 1.2rem;
   border-radius: 999px;
   font-size: 1.05rem;
   margin-bottom: 0.5rem;
+  box-shadow: 0 6px 16px rgba(245, 137, 58, 0.3);
 }
 
 .rsvp-message {
@@ -472,20 +509,32 @@
 }
 
 .admin-header {
-  background: var(--jungle-green-dark);
+  background: var(--gradient-primary);
   color: var(--white);
-  padding: 1rem 1.25rem;
+  padding: 1.1rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
+  box-shadow: 0 4px 16px rgba(26, 107, 60, 0.25);
 }
 
 .admin-header h1 {
   color: var(--white);
   font-size: 1.3rem;
   margin: 0;
+}
+
+.admin-header .btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.admin-header .btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: var(--white);
 }
 
 .admin-body {
@@ -513,6 +562,13 @@
   padding: 1.1rem;
   box-shadow: var(--shadow-card);
   text-align: center;
+  border-top: 3px solid var(--jungle-green);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
 }
 
 .stat-card .stat-value {
@@ -552,21 +608,33 @@
   font-size: 0.85rem;
   cursor: pointer;
   color: var(--ink-soft);
+  transition: border-color var(--transition-fast), background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.filter-chip:hover {
+  border-color: var(--jungle-green);
 }
 
 .filter-chip.active {
-  background: var(--jungle-green);
-  border-color: var(--jungle-green);
+  background: var(--gradient-primary);
+  border-color: var(--jungle-green-dark);
   color: var(--white);
 }
 
 .search-input {
   flex: 1;
   min-width: 200px;
-  padding: 0.6rem 0.9rem;
+  padding: 0.65rem 0.9rem;
   border-radius: var(--radius-sm);
   border: 2px solid #e5ddd0;
   font-size: 0.95rem;
+  transition: border-color var(--transition-fast);
+}
+
+.search-input:focus {
+  border-color: var(--jungle-green);
+  outline: none;
 }
 
 .admin-panel {
@@ -600,12 +668,13 @@ table.admin-table {
 
 table.admin-table th {
   text-align: left;
-  padding: 0.6rem 0.75rem;
-  color: var(--ink-soft);
-  font-size: 0.78rem;
+  padding: 0.7rem 0.75rem;
+  color: var(--jungle-green-dark);
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
-  border-bottom: 2px solid #f0ece1;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--jungle-green-light);
+  background: #fbfbf6;
   white-space: nowrap;
 }
 
@@ -633,6 +702,12 @@ table.admin-table tr:hover {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.guest-card:hover {
+  border-color: var(--jungle-green);
+  box-shadow: var(--shadow-card);
 }
 
 .guest-card-top {

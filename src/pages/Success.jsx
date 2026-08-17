@@ -9,7 +9,7 @@ export default function Success({ childName, attending, sandwich, bread, crisps,
           <div className="card-header">
             <div className="card-icon-row">🎉🦒🎈</div>
             <h1>Thank You!</h1>
-            <p>Your RSVP has been received.</p>
+            <p>Your response has been received.</p>
           </div>
 
           <div className="summary-grid">
@@ -44,10 +44,13 @@ export default function Success({ childName, attending, sandwich, bread, crisps,
           </div>
 
           {emailSent ? (
-            <div className="alert alert-info">A confirmation has been sent to your email.</div>
+            <div className="alert alert-info">
+              A confirmation has been sent to your email. Don't see it? Check your spam or junk
+              folder, just in case.
+            </div>
           ) : (
             <div className="alert alert-error">
-              Your RSVP was saved successfully, but we couldn't send the confirmation email.
+              Your response was saved successfully, but we couldn't send the confirmation email.
             </div>
           )}
 

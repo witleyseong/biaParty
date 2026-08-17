@@ -114,7 +114,7 @@ export default function Invitation() {
       setSession(updatedSession);
       setResult({ emailSent: !!res.data?.emailSent });
     } catch {
-      setSubmitError('Something went wrong submitting your RSVP. Please try again.');
+      setSubmitError('Something went wrong sending your response. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -158,7 +158,7 @@ export default function Invitation() {
           </div>
 
           {invitation.rsvpText && <p className="hint">{invitation.rsvpText}</p>}
-          {invitation.rsvpBy && <p className="hint">Please RSVP by {formatDate(invitation.rsvpBy)}.</p>}
+          {invitation.rsvpBy && <p className="hint">Please let us know by {formatDate(invitation.rsvpBy)}.</p>}
         </div>
 
         <div className="card">
@@ -175,7 +175,7 @@ export default function Invitation() {
                 autoComplete="email"
                 required
               />
-              <p className="hint">We'll use this email to send your RSVP confirmation.</p>
+              <p className="hint">We'll use this email to send your confirmation.</p>
               {errors.email && <p className="field-error">{errors.email}</p>}
             </div>
 
@@ -255,10 +255,10 @@ export default function Invitation() {
             <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
               {submitting ? (
                 <>
-                  <span className="spinner" /> Submitting…
+                  <span className="spinner" /> Sending your response…
                 </>
               ) : (
-                'Submit RSVP'
+                'Send My Response'
               )}
             </button>
           </form>
