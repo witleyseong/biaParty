@@ -169,7 +169,7 @@ export default function AdminDashboard() {
                         <tr>
                           <th>Child</th>
                           <th>Parent / Guardian</th>
-                          <th>Login</th>
+                          <th>First Name (Login)</th>
                           <th>PIN</th>
                           <th>Parent Email</th>
                           <th>Status</th>

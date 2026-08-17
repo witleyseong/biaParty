@@ -54,14 +54,14 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} noValidate>
             <div className="field">
-              <label htmlFor="login">Parent / Guardian Login</label>
+              <label htmlFor="login">Your First Name</label>
               <input
                 id="login"
                 type="text"
                 autoComplete="username"
                 value={login}
                 onChange={(e) => setLogin(e.target.value)}
-                placeholder="e.g. sarah"
+                placeholder="e.g. Sarah"
                 required
               />
             </div>

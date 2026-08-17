@@ -106,8 +106,9 @@ export default function InvitationFormModal({ invitation, onClose, onSaved }) {
 
           <div className="form-grid cols-2">
             <div className="field">
-              <label htmlFor="login">Login</label>
-              <input id="login" value={form.login} onChange={(e) => setField('login', e.target.value)} required />
+              <label htmlFor="login">First Name (Login)</label>
+              <input id="login" value={form.login} onChange={(e) => setField('login', e.target.value)} placeholder="e.g. sarah" required />
+              <p className="hint">What the parent will type in to log in — usually just their first name.</p>
             </div>
             <div className="field">
               <label htmlFor="pin">4-digit PIN</label>
