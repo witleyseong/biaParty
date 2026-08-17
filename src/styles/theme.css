@@ -1,0 +1,84 @@
+:root {
+  --jungle-green-dark: #1f6b3a;
+  --jungle-green: #2f9e56;
+  --jungle-green-light: #e6f5ea;
+  --jungle-orange: #f5893a;
+  --jungle-orange-dark: #d96f22;
+  --jungle-yellow: #ffcb47;
+  --jungle-brown: #7a4a2b;
+  --jungle-brown-light: #f2e6d8;
+  --white: #ffffff;
+  --ink: #2c2c26;
+  --ink-soft: #5a5a4f;
+  --danger: #d9483a;
+  --danger-bg: #fdeceb;
+  --success-bg: #e6f5ea;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 8px 24px rgba(31, 107, 58, 0.12);
+  --shadow-card: 0 4px 14px rgba(44, 44, 38, 0.08);
+  --font-display: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: linear-gradient(180deg, #fff9ee 0%, #f4fbf3 100%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--jungle-green-dark);
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--jungle-green-dark);
+}
+
+button {
+  font-family: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--jungle-yellow);
+}
+
+:focus-visible {
+  outline: 3px solid var(--jungle-orange);
+  outline-offset: 2px;
+}
