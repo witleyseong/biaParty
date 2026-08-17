@@ -11,7 +11,7 @@ const emptyForm = {
   partyDate: '2026-10-17',
   partyTime: '13:30',
   partyAddress: 'Unit 9, Crompton Road, Groundwell Industrial Estate, Swindon, SN25 5AY',
-  lotsOfLove: 'Bia',
+  lotsOfLove: 'Bea',
   rsvpText: '',
   rsvpBy: '',
 };
@@ -156,7 +156,7 @@ export default function InvitationFormModal({ invitation, onClose, onSaved }) {
 
           <div className="field">
             <label htmlFor="lotsOfLove">Lots of Love (signed by)</label>
-            <input id="lotsOfLove" value={form.lotsOfLove} onChange={(e) => setField('lotsOfLove', e.target.value)} placeholder="e.g. Bia" />
+            <input id="lotsOfLove" value={form.lotsOfLove} onChange={(e) => setField('lotsOfLove', e.target.value)} placeholder="e.g. Bea" />
           </div>
 
           <div className="field">

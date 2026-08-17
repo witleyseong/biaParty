@@ -12,15 +12,15 @@ function wrapEmail(title, bodyHtml) {
     <meta charset="utf-8" />
     <title>${escapeHtml(title)}</title>
   </head>
-  <body style="margin:0;padding:0;background:#f4fbf3;font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:#2c2c26;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4fbf3;padding:24px 0;">
+  <body style="margin:0;padding:0;background:#f7f2fb;font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:#2c2c26;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f2fb;padding:24px 0;">
       <tr>
         <td align="center">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(31,107,58,0.12);">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(91,47,142,0.14);">
             <tr>
-              <td style="background:#1f6b3a;padding:24px;text-align:center;">
-                <span style="font-size:28px;">🦁🌴🐘</span>
-                <h1 style="color:#ffffff;font-size:20px;margin:8px 0 0;">Bia's Birthday Party</h1>
+              <td style="background:#5b2f8e;padding:24px;text-align:center;">
+                <span style="font-size:28px;">👑🌴🦁</span>
+                <h1 style="color:#ffffff;font-size:20px;margin:8px 0 0;">Bea's Birthday Party</h1>
               </td>
             </tr>
             <tr>
@@ -29,8 +29,8 @@ function wrapEmail(title, bodyHtml) {
               </td>
             </tr>
             <tr>
-              <td style="padding:16px 24px;background:#faf6ec;text-align:center;font-size:12px;color:#5a5a4f;">
-                Sent automatically by Bia's Birthday Party website.
+              <td style="padding:16px 24px;background:#f7f2fb;text-align:center;font-size:12px;color:#5a5a4f;">
+                Sent automatically by Bea's Birthday Party website.
               </td>
             </tr>
           </table>
@@ -53,7 +53,7 @@ function detailRow(label, value) {
 
 export function buildGuestEmailHtml({ dear, childName, attending, sandwich, bread, crisps, allergies }) {
   const intro = attending
-    ? `<p style="font-size:15px;line-height:1.6;margin:0 0 16px;">Thank you for responding to Bia's birthday invitation. We're so excited to celebrate with <strong>${escapeHtml(childName)}</strong>!</p>`
+    ? `<p style="font-size:15px;line-height:1.6;margin:0 0 16px;">Thank you for responding to Bea's birthday invitation. We're so excited to celebrate with <strong>${escapeHtml(childName)}</strong>!</p>`
     : `<p style="font-size:15px;line-height:1.6;margin:0 0 16px;">Thank you for letting us know. We're sorry <strong>${escapeHtml(childName)}</strong> won't be able to make it, but we'll be thinking of you!</p>`;
 
   const foodRows = attending
@@ -69,10 +69,10 @@ export function buildGuestEmailHtml({ dear, childName, attending, sandwich, brea
       ${foodRows}
     </table>
     ${attending ? '<p style="font-size:15px;line-height:1.6;">We look forward to celebrating with you!</p>' : ''}
-    <p style="font-size:15px;margin-top:20px;">Lots of Love,<br/><strong>Bia</strong></p>
+    <p style="font-size:15px;margin-top:20px;">Lots of Love,<br/><strong>Bea</strong></p>
   `;
 
-  return wrapEmail("Bia's Birthday Party – Your Response", body);
+  return wrapEmail("Bea's Birthday Party – Your Response", body);
 }
 
 export function buildAdminEmailHtml({ childName, parentName, parentEmail, attending, sandwich, bread, crisps, allergies, submittedAtText }) {

@@ -31,7 +31,7 @@
 .jungle-page::after {
   bottom: -60px;
   right: -80px;
-  background: radial-gradient(circle at 70% 70%, #fff2d8, transparent 70%);
+  background: radial-gradient(circle at 70% 70%, var(--jungle-yellow-light), transparent 70%);
 }
 
 .leaf-decor {
@@ -357,7 +357,7 @@
 
 .badge-attending {
   background: var(--success-bg);
-  color: var(--jungle-green-dark);
+  color: var(--success-text);
 }
 
 .badge-not-attending {

@@ -30,7 +30,7 @@ export default function AdminLogin() {
           <div className="card-header">
             <div className="card-icon-row">🔐🌴</div>
             <h1>Admin Login</h1>
-            <p>Sign in to manage Bia's Party invitations.</p>
+            <p>Sign in to manage Bea's Party invitations.</p>
           </div>
 
           {error && <div className="alert alert-error">{error}</div>}

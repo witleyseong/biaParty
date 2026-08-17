@@ -101,7 +101,7 @@ export default function AdminDashboard() {
   return (
     <div className="admin-shell">
       <div className="admin-header">
-        <h1>🦁 Bia Party Dashboard</h1>
+        <h1>🦁 Bea Party Dashboard</h1>
         <button type="button" className="btn btn-secondary btn-sm" onClick={() => signOut(auth)}>
           Sign Out
         </button>

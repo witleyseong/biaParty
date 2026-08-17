@@ -46,7 +46,7 @@ export default function Login() {
           <div className="card-header">
             <div className="card-icon-row">🦁🌴🐘</div>
             <p className="eyebrow">You're Invited!</p>
-            <h1>Bia's Birthday Party</h1>
+            <h1>Bea's Birthday Party</h1>
             <p>Enter your login details to view your invitation.</p>
           </div>
 

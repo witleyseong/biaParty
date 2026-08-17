@@ -9,8 +9,8 @@ export default function JungleDecor() {
       >
         <path
           d="M10 90 C10 40 40 10 90 10 C90 60 60 90 10 90 Z"
-          fill="#2f9e56"
-          opacity="0.35"
+          fill="#7c4fc9"
+          opacity="0.3"
         />
       </svg>
       <svg
@@ -21,7 +21,7 @@ export default function JungleDecor() {
       >
         <path
           d="M90 10 C90 60 60 90 10 90 C10 40 40 10 90 10 Z"
-          fill="#f5893a"
+          fill="#e8a740"
           opacity="0.25"
         />
       </svg>

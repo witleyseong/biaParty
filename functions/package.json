@@ -1,6 +1,6 @@
 {
   "name": "functions",
-  "description": "Cloud Functions for Bia Party RSVP",
+  "description": "Cloud Functions for Bea Party RSVP",
   "type": "module",
   "engines": {
     "node": "20"

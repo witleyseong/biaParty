@@ -22,7 +22,7 @@ export default function InvitationDetailModal({ invitation, response, onClose, o
   }
 
   function copyLoginDetails() {
-    const message = `🎉 Bia's Birthday Party\n\nYou're invited!\n\nPlease let us know if you can make it:\n\n${SITE_URL}\n\nFirst Name: ${invitation.login}\nPIN: ${invitation.pin}`;
+    const message = `🎉 Bea's Birthday Party\n\nYou're invited!\n\nPlease let us know if you can make it:\n\n${SITE_URL}\n\nFirst Name: ${invitation.login}\nPIN: ${invitation.pin}`;
     copy(message, 'details');
   }
 

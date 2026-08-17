@@ -28,7 +28,7 @@ async function seed() {
     partyDate: '2026-09-20',
     partyTime: '14:00',
     partyAddress: 'Unit 9, Groundwell Industrial Estate, Swindon, SN25 5AY',
-    lotsOfLove: 'Bia',
+    lotsOfLove: 'Bea',
     rsvpText: '',
     rsvpBy: '2026-09-10',
     responded: false,

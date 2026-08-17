@@ -1,12 +1,12 @@
 :root {
-  --jungle-green-dark: #1a6b3c;
-  --jungle-green: #2fa25a;
-  --jungle-green-bright: #37b869;
-  --jungle-green-light: #e8f7ec;
-  --jungle-orange: #f5893a;
-  --jungle-orange-dark: #d96f22;
-  --jungle-yellow: #ffcb47;
-  --jungle-yellow-light: #fff6df;
+  --jungle-green-dark: #5b2f8e;
+  --jungle-green: #7c4fc9;
+  --jungle-green-bright: #9a6ee0;
+  --jungle-green-light: #f2eafc;
+  --jungle-orange: #e8a740;
+  --jungle-orange-dark: #c2841f;
+  --jungle-yellow: #f4c65c;
+  --jungle-yellow-light: #fff3da;
   --jungle-brown: #7a4a2b;
   --jungle-brown-light: #f2e6d8;
   --white: #ffffff;
@@ -14,13 +14,14 @@
   --ink-soft: #5c5c50;
   --danger: #d9483a;
   --danger-bg: #fdeceb;
-  --success-bg: #e8f7ec;
+  --success-bg: #e6f5ea;
+  --success-text: #1a6b3c;
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 26px;
-  --shadow-soft: 0 12px 32px rgba(26, 107, 60, 0.14);
+  --shadow-soft: 0 12px 32px rgba(91, 47, 142, 0.16);
   --shadow-card: 0 6px 18px rgba(38, 38, 31, 0.07);
-  --shadow-lift: 0 14px 30px rgba(26, 107, 60, 0.2);
+  --shadow-lift: 0 14px 30px rgba(91, 47, 142, 0.22);
   --gradient-primary: linear-gradient(135deg, var(--jungle-green-bright), var(--jungle-green-dark));
   --gradient-warm: linear-gradient(135deg, var(--jungle-yellow), var(--jungle-orange));
   --font-display: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
@@ -41,7 +42,7 @@ body {
 body {
   font-family: var(--font-body);
   color: var(--ink);
-  background: linear-gradient(180deg, #fff9ee 0%, #f4fbf3 100%);
+  background: linear-gradient(180deg, #fdf8ff 0%, #f7f2fb 100%);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }

@@ -1,6 +1,6 @@
-# Bia Party RSVP
+# Bea Party RSVP
 
-A mobile-first, jungle-themed invitation and RSVP website for Bia's birthday party.
+A mobile-first, jungle-themed invitation and RSVP website for Bea's birthday party.
 
 Guests log in with a **login + 4-digit PIN** (no account creation), view their invitation,
 and submit an RSVP (attending, food choices, allergies). The admin manages every invitation
@@ -140,14 +140,14 @@ firebase functions:secrets:set ADMIN_NOTIFICATION_EMAIL
 # the email address that should receive "New RSVP" notifications, e.g. meuemail@example.com
 
 firebase functions:secrets:set RESEND_FROM_EMAIL
-# the verified "from" address/name, e.g. Bia's Party <party@meudominio.com>
+# the verified "from" address/name, e.g. Bea's Party <party@meudominio.com>
 ```
 
 | Secret | Example value |
 |---|---|
 | `RESEND_API_KEY` | `re_xxxxxxxxxxxxxxxxx` |
 | `ADMIN_NOTIFICATION_EMAIL` | `meuemail@example.com` |
-| `RESEND_FROM_EMAIL` | `Bia's Party <party@meudominio.com>` |
+| `RESEND_FROM_EMAIL` | `Bea's Party <party@meudominio.com>` |
 
 `RESEND_FROM_EMAIL` must use a domain you've verified in Resend (or Resend's sandbox domain
 for testing). Never commit these values anywhere in the repository.
