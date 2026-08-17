@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { formatDate } from '../lib/format.js';
 import StatusBadge from './StatusBadge.jsx';
 
-const SITE_URL = 'https://witleyseong.github.io/biaParty/';
+const SITE_URL = 'https://biabirthday.co.uk/';
 
 function formatTimestamp(ts) {
   if (!ts) return '—';

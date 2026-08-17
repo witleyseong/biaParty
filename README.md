@@ -108,7 +108,7 @@ Admin login uses Firebase Authentication (Email/Password) — there is no public
 1. `Firebase Console → Authentication → Sign-in method → Email/Password → Enable`
 2. `Firebase Console → Authentication → Users → Add user` — create your own admin account
    with your email and a password.
-3. Sign in at `https://witleyseong.github.io/biaParty/#/admin` with those credentials.
+3. Sign in at `https://biabirthday.co.uk/#/admin` with those credentials.
 
 See [Creating the Admin Account](#creating-the-admin-account) for more detail.
 
@@ -190,16 +190,34 @@ push to `main`:
 git push
   → GitHub Actions
     → npm ci
-    → npm run build   (base: '/biaParty/', reads VITE_* from GitHub Secrets)
+    → npm run build   (base: '/', reads VITE_* from GitHub Secrets)
     → upload dist/
     → publish to GitHub Pages
 ```
 
-`vite.config.js` sets `base: '/biaParty/'` to match the repository name, and the app uses
-`HashRouter` so client-side routes (`/#/admin`) survive a hard refresh on GitHub Pages
-without any server-side rewrite rules.
+`vite.config.js` sets `base: '/'` (the site is served from a custom domain's root, not a
+`/biaParty/` subpath), and the app uses `HashRouter` so client-side routes (`/#/admin`) survive
+a hard refresh on GitHub Pages without any server-side rewrite rules. `public/CNAME` tells
+GitHub Pages which custom domain to serve.
 
-Live site: **https://witleyseong.github.io/biaParty/**
+Live site: **https://biabirthday.co.uk/**
+(the default `https://witleyseong.github.io/biaParty/` URL auto-redirects here once the
+custom domain is verified in GitHub Pages settings)
+
+### Custom domain (biabirthday.co.uk)
+
+Two things need to point at each other — GitHub needs to know the domain, and the domain's
+DNS needs to point at GitHub:
+
+1. **In this repo**: `public/CNAME` already contains `biabirthday.co.uk`, and
+   `GitHub Repository → Settings → Pages → Custom domain` should show the same.
+2. **At your domain registrar (IONOS)**, add these DNS records for `biabirthday.co.uk`:
+   - Four `A` records at the apex (`@`) pointing to GitHub Pages' IPs:
+     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - If you also want `www.biabirthday.co.uk` to work, add a `CNAME` record for `www`
+     pointing to `witleyseong.github.io`
+3. DNS propagation can take anywhere from a few minutes to a few hours. GitHub Pages
+   automatically provisions an HTTPS certificate for the domain once it verifies.
 
 ---
 
@@ -252,7 +270,7 @@ There is no public admin sign-up — you create your own account directly in the
 1. `Firebase Console → Authentication → Sign-in method → Email/Password → Enable` (if not already).
 2. `Firebase Console → Authentication → Users → Add user`.
 3. Enter your email and a password.
-4. Sign in at `https://witleyseong.github.io/biaParty/#/admin`.
+4. Sign in at `https://biabirthday.co.uk/#/admin`.
 
 ---
 
@@ -306,7 +324,8 @@ biaParty/
 ├── firestore.indexes.json
 ├── .firebaserc
 ├── .env.example
-└── vite.config.js                  # base: '/biaParty/'
+├── public/CNAME                    # biabirthday.co.uk
+└── vite.config.js                  # base: '/'
 ```
 
 ---
