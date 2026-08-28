@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../lib/firebase.js';
-import JungleDecor from '../components/JungleDecor.jsx';
+import GabyDecor from '../components/GabyDecor.jsx';
 
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
@@ -23,12 +23,12 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="jungle-page">
-      <JungleDecor />
+    <div className="party-page">
+      <GabyDecor />
       <div className="page-content">
         <div className="card">
           <div className="card-header">
-            <div className="card-icon-row">🔐🌴</div>
+            <div className="card-icon-row">🔐🐱</div>
             <h1>Admin Login</h1>
             <p>Sign in to manage Bea's Party invitations.</p>
           </div>

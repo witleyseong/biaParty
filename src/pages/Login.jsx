@@ -3,7 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { httpsCallable } from 'firebase/functions';
 import { functions } from '../lib/firebase.js';
 import { saveGuestSession } from '../lib/guestSession.js';
-import JungleDecor from '../components/JungleDecor.jsx';
+import GabyDecor from '../components/GabyDecor.jsx';
+import PartyBurst from '../components/PartyBurst.jsx';
+
+const BURST_DURATION_MS = 850;
 
 export default function Login() {
   const navigate = useNavigate();
@@ -11,6 +14,7 @@ export default function Login() {
   const [pin, setPin] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -26,28 +30,34 @@ export default function Login() {
       const getInvitation = httpsCallable(functions, 'getInvitation');
       const result = await getInvitation({ login: login.trim(), pin: pin.trim() });
       saveGuestSession(result.data);
-      navigate('/invitation');
+      setCelebrating(true);
+      setTimeout(() => navigate('/invitation'), BURST_DURATION_MS);
     } catch (err) {
       if (err.code === 'functions/not-found') {
         setError("We couldn't find an invitation with those details.");
       } else {
         setError('Please check your login and PIN and try again.');
       }
-    } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="jungle-page">
-      <JungleDecor />
+    <div className="party-page">
+      {celebrating && <PartyBurst />}
+      <GabyDecor />
       <div className="page-content">
         <div className="card">
           <div className="card-header">
-            <div className="card-icon-row">🦁🌴🐘</div>
+            <div className="hero-photo-wrap">
+              <div className="hero-photo">
+                <img src="/biaGaby.png" alt="Bea and Gabby" />
+              </div>
+            </div>
+            <div className="card-icon-row">🐱💗✨</div>
             <p className="eyebrow">You're Invited!</p>
-            <h1>Bea's Birthday Party</h1>
-            <p>Enter your login details to view your invitation.</p>
+            <h1>Bea's Gabby's Dollhouse Party</h1>
+            <p>Enter your login details to view your magical invitation.</p>
           </div>
 
           {error && <div className="alert alert-error">{error}</div>}
@@ -84,7 +94,9 @@ export default function Login() {
             </div>
 
             <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
-              {loading ? (
+              {celebrating ? (
+                <>✨ Woohoo! Loading your invitation…</>
+              ) : loading ? (
                 <>
                   <span className="spinner" /> Finding your invitation…
                 </>

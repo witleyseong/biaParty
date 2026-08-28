@@ -1,17 +1,17 @@
 :root {
-  --jungle-green-dark: #5b2f8e;
-  --jungle-green: #7c4fc9;
-  --jungle-green-bright: #9a6ee0;
-  --jungle-green-light: #f2eafc;
-  --jungle-orange: #e8a740;
-  --jungle-orange-dark: #c2841f;
-  --jungle-yellow: #f4c65c;
-  --jungle-yellow-light: #fff3da;
-  --jungle-brown: #7a4a2b;
-  --jungle-brown-light: #f2e6d8;
+  --gaby-purple-dark: #5b2f8e;
+  --gaby-purple: #7c4fc9;
+  --gaby-purple-bright: #9a6ee0;
+  --gaby-lavender-light: #f5eafd;
+  --gaby-pink: #ff5fa8;
+  --gaby-pink-dark: #d81b74;
+  --gaby-pink-light: #ffe3f1;
+  --gaby-gold: #f0b429;
+  --gaby-gold-dark: #c2841f;
+  --gaby-yellow-light: #fff3da;
   --white: #ffffff;
-  --ink: #26261f;
-  --ink-soft: #5c5c50;
+  --ink: #33203f;
+  --ink-soft: #7c6a88;
   --danger: #d9483a;
   --danger-bg: #fdeceb;
   --success-bg: #e6f5ea;
@@ -19,13 +19,13 @@
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 26px;
-  --shadow-soft: 0 12px 32px rgba(91, 47, 142, 0.16);
-  --shadow-card: 0 6px 18px rgba(38, 38, 31, 0.07);
-  --shadow-lift: 0 14px 30px rgba(91, 47, 142, 0.22);
-  --gradient-primary: linear-gradient(135deg, var(--jungle-green-bright), var(--jungle-green-dark));
-  --gradient-warm: linear-gradient(135deg, var(--jungle-yellow), var(--jungle-orange));
-  --font-display: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
-  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --shadow-soft: 0 12px 32px rgba(216, 27, 116, 0.18);
+  --shadow-card: 0 6px 18px rgba(51, 32, 63, 0.08);
+  --shadow-lift: 0 14px 30px rgba(216, 27, 116, 0.26);
+  --gradient-primary: linear-gradient(135deg, var(--gaby-pink), var(--gaby-purple-dark));
+  --gradient-warm: linear-gradient(135deg, var(--gaby-gold), var(--gaby-pink));
+  --font-display: 'Fredoka', 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Baloo 2', 'Nunito', 'Segoe UI', system-ui, sans-serif;
   --transition-fast: 0.16s ease;
 }
 
@@ -42,7 +42,7 @@ body {
 body {
   font-family: var(--font-body);
   color: var(--ink);
-  background: linear-gradient(180deg, #fdf8ff 0%, #f7f2fb 100%);
+  background: linear-gradient(180deg, #fff6fb 0%, #f5eafd 100%);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
@@ -58,7 +58,7 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  color: var(--jungle-green-dark);
+  color: var(--gaby-purple-dark);
   margin: 0 0 0.5rem;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -79,7 +79,7 @@ p {
 }
 
 a {
-  color: var(--jungle-green-dark);
+  color: var(--gaby-pink-dark);
 }
 
 button {
@@ -93,10 +93,10 @@ svg {
 }
 
 ::selection {
-  background: var(--jungle-yellow);
+  background: var(--gaby-pink-light);
 }
 
 :focus-visible {
-  outline: 3px solid var(--jungle-orange);
+  outline: 3px solid var(--gaby-gold);
   outline-offset: 2px;
 }

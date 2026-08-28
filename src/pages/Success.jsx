@@ -1,13 +1,13 @@
-import JungleDecor from '../components/JungleDecor.jsx';
+import GabyDecor from '../components/GabyDecor.jsx';
 
 export default function Success({ childName, attending, sandwich, bread, crisps, allergies, emailSent, onBack }) {
   return (
-    <div className="jungle-page">
-      <JungleDecor />
+    <div className="party-page">
+      <GabyDecor />
       <div className="page-content">
         <div className="card">
           <div className="card-header">
-            <div className="card-icon-row">🎉🦒🎈</div>
+            <div className="card-icon-row">🎉🐱💖</div>
             <h1>Thank You!</h1>
             <p>Your response has been received.</p>
           </div>

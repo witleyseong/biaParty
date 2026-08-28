@@ -4,7 +4,7 @@ import { httpsCallable } from 'firebase/functions';
 import { functions } from '../lib/firebase.js';
 import { loadGuestSession, saveGuestSession, clearGuestSession } from '../lib/guestSession.js';
 import { formatDate } from '../lib/format.js';
-import JungleDecor from '../components/JungleDecor.jsx';
+import GabyDecor from '../components/GabyDecor.jsx';
 import OptionCard from '../components/OptionCard.jsx';
 import Success from './Success.jsx';
 
@@ -136,8 +136,8 @@ export default function Invitation() {
   }
 
   return (
-    <div className="jungle-page">
-      <JungleDecor />
+    <div className="party-page">
+      <GabyDecor />
       <div className="page-content">
         <div className="top-bar">
           <button type="button" className="btn btn-text" onClick={handleExit}>
@@ -147,7 +147,12 @@ export default function Invitation() {
 
         <div className="card">
           <div className="card-header">
-            <div className="card-icon-row">🐒🌿🦓</div>
+            <div className="hero-photo-wrap">
+              <div className="hero-photo">
+                <img src="/biaGaby.png" alt="Bea and Gabby" />
+              </div>
+            </div>
+            <div className="card-icon-row">🐱💗✨</div>
             <span className="child-pill">Attending Child: {invitation.childName}</span>
           </div>
 
