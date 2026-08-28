@@ -160,7 +160,14 @@ export default function Invitation() {
           <div className="invite-detail">
             <p className="invite-greeting">Dear {invitation.dear},</p>
             <p className="invite-line">I am excited to invite you to my birthday party at</p>
-            <p className="invite-venue">{invitation.venueName}</p>
+            <a
+              className="invite-venue"
+              href="https://www.junglekingdom.co.uk/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {invitation.venueName}
+            </a>
             <p className="invite-address">{invitation.partyAddress}</p>
             <div className="invite-meta">
               <span className="invite-meta-item">🕐 {invitation.partyTime}</span>

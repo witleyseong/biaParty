@@ -521,6 +521,8 @@
   font-weight: 800;
   letter-spacing: -0.01em;
   text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
   margin: 0.3rem 0 0.5rem;
   padding: 0.5rem 1.3rem;
   border-radius: var(--radius-md);
@@ -533,6 +535,11 @@
     0 3px 0 #12280a;
   box-shadow: var(--shadow-card), inset 0 -3px 0 rgba(0, 0, 0, 0.15);
   animation: venue-pop 1.8s ease-in-out infinite;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.invite-venue:hover {
+  box-shadow: var(--shadow-lift), inset 0 -3px 0 rgba(0, 0, 0, 0.15);
 }
 
 @keyframes venue-pop {
