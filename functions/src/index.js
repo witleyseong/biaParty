@@ -114,7 +114,8 @@ export const submitRsvp = onCall(
       throw new HttpsError('invalid-argument', 'Login and PIN are required.');
     }
 
-    if (typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
+    const trimmedEmail = typeof email === 'string' ? email.trim() : '';
+    if (trimmedEmail && !EMAIL_REGEX.test(trimmedEmail)) {
       throw new HttpsError('invalid-argument', 'Please provide a valid email address.');
     }
 
@@ -147,7 +148,7 @@ export const submitRsvp = onCall(
     }
 
     const invitationData = doc.data();
-    const normalizedEmail = email.trim();
+    const normalizedEmail = trimmedEmail;
     const normalizedAllergies = allergies ? String(allergies).trim().slice(0, 1000) : '';
 
     const responseRef = db.collection('responses').doc(doc.id);
@@ -181,7 +182,7 @@ export const submitRsvp = onCall(
       { merge: true }
     );
 
-    let emailSent = true;
+    let emailSent = false;
     try {
       const resend = new Resend(RESEND_API_KEY.value());
       const fromEmail = RESEND_FROM_EMAIL.value();
@@ -192,20 +193,23 @@ export const submitRsvp = onCall(
         timeStyle: 'short',
       });
 
-      await resend.emails.send({
-        from: fromEmail,
-        to: normalizedEmail,
-        subject: "Bea's Birthday Party – Your Response Confirmation",
-        html: buildGuestEmailHtml({
-          dear: invitationData.dear,
-          childName: invitationData.childName,
-          attending,
-          sandwich: responsePayload.sandwich,
-          bread: responsePayload.bread,
-          crisps: responsePayload.crisps,
-          allergies: normalizedAllergies,
-        }),
-      });
+      if (normalizedEmail) {
+        await resend.emails.send({
+          from: fromEmail,
+          to: normalizedEmail,
+          subject: "Bea's Birthday Party – Your Response Confirmation",
+          html: buildGuestEmailHtml({
+            dear: invitationData.dear,
+            childName: invitationData.childName,
+            attending,
+            sandwich: responsePayload.sandwich,
+            bread: responsePayload.bread,
+            crisps: responsePayload.crisps,
+            allergies: normalizedAllergies,
+          }),
+        });
+        emailSent = true;
+      }
 
       await resend.emails.send({
         from: fromEmail,
@@ -225,9 +229,9 @@ export const submitRsvp = onCall(
       });
     } catch (err) {
       logger.error('Failed to send RSVP confirmation emails', err);
-      emailSent = false;
+      if (normalizedEmail) emailSent = false;
     }
 
-    return { success: true, emailSent };
+    return { success: true, emailSent, emailProvided: !!normalizedEmail };
   }
 );

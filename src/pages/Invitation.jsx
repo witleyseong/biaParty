@@ -63,7 +63,7 @@ export default function Invitation() {
 
   function validate() {
     const nextErrors = {};
-    if (!EMAIL_REGEX.test(email.trim())) {
+    if (email.trim() && !EMAIL_REGEX.test(email.trim())) {
       nextErrors.email = 'Please enter a valid email address.';
     }
     if (attending === null) {
@@ -112,7 +112,7 @@ export default function Invitation() {
       };
       saveGuestSession(updatedSession);
       setSession(updatedSession);
-      setResult({ emailSent: !!res.data?.emailSent });
+      setResult({ emailSent: !!res.data?.emailSent, emailProvided: !!res.data?.emailProvided });
     } catch {
       setSubmitError('Something went wrong sending your response. Please try again.');
     } finally {
@@ -130,6 +130,7 @@ export default function Invitation() {
         crisps={crisps}
         allergies={allergies}
         emailSent={result.emailSent}
+        emailProvided={result.emailProvided}
         onBack={() => setResult(null)}
       />
     );
@@ -157,8 +158,17 @@ export default function Invitation() {
           </div>
 
           <div className="invite-detail">
-            <p className="rsvp-message">
-              {`Dear ${invitation.dear},\n\nI am excited to invite you to my birthday party at\n\n${invitation.venueName}\n\n${invitation.partyAddress}\n\nTime: ${invitation.partyTime}\n\nDate: ${formatDate(invitation.partyDate)}\n\nLots of Love,\n${invitation.lotsOfLove}`}
+            <p className="invite-greeting">Dear {invitation.dear},</p>
+            <p className="invite-line">I am excited to invite you to my birthday party at</p>
+            <p className="invite-venue">{invitation.venueName}</p>
+            <p className="invite-address">{invitation.partyAddress}</p>
+            <div className="invite-meta">
+              <span className="invite-meta-item">🕐 {invitation.partyTime}</span>
+              <span className="invite-meta-item">📅 {formatDate(invitation.partyDate)}</span>
+            </div>
+            <p className="invite-signoff">
+              Lots of Love,
+              <span className="invite-signature">{invitation.lotsOfLove}</span>
             </p>
           </div>
 
@@ -170,7 +180,7 @@ export default function Invitation() {
           <form onSubmit={handleSubmit} noValidate>
             <h2>Your Email Address</h2>
             <div className={`field ${errors.email ? 'has-error' : ''}`}>
-              <label htmlFor="email">Email address</label>
+              <label htmlFor="email">Email address (optional)</label>
               <input
                 id="email"
                 type="email"
@@ -178,9 +188,8 @@ export default function Invitation() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="parent@example.com"
                 autoComplete="email"
-                required
               />
-              <p className="hint">We'll use this email to send your confirmation.</p>
+              <p className="hint">If you'd like a confirmation, add your email. You can leave this blank.</p>
               {errors.email && <p className="field-error">{errors.email}</p>}
             </div>
 

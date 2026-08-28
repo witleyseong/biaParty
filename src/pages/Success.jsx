@@ -1,6 +1,16 @@
 import GabyDecor from '../components/GabyDecor.jsx';
 
-export default function Success({ childName, attending, sandwich, bread, crisps, allergies, emailSent, onBack }) {
+export default function Success({
+  childName,
+  attending,
+  sandwich,
+  bread,
+  crisps,
+  allergies,
+  emailSent,
+  emailProvided,
+  onBack,
+}) {
   return (
     <div className="party-page">
       <GabyDecor />
@@ -43,7 +53,11 @@ export default function Success({ childName, attending, sandwich, bread, crisps,
             </div>
           </div>
 
-          {emailSent ? (
+          {!emailProvided ? (
+            <div className="alert alert-info">
+              Your response was saved. Add an email next time if you'd like a confirmation copy.
+            </div>
+          ) : emailSent ? (
             <div className="alert alert-info">
               A confirmation has been sent to your email. Don't see it? Check your spam or junk
               folder, just in case.
