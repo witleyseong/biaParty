@@ -1108,23 +1108,6 @@ table.admin-table tr:hover {
     color: #444;
   }
 
-  .print-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6pt;
-  }
-
-  .print-stats > div {
-    border: 1px solid #999;
-    padding: 6pt;
-    text-align: center;
-  }
-
-  .print-stats strong {
-    display: block;
-    font-size: 14pt;
-  }
-
   .print-report table {
     width: 100%;
     border-collapse: collapse;

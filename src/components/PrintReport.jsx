@@ -16,13 +16,6 @@ export default function PrintReport({ report }) {
         {report.scopeLabel} · {report.rows.length} {report.rows.length === 1 ? 'guest' : 'guests'} · Generated {generatedAt}
       </p>
 
-      <div className="print-stats">
-        <div><strong>{report.stats.total}</strong> Total Invitations</div>
-        <div><strong>{report.stats.attending}</strong> Attending</div>
-        <div><strong>{report.stats.notAttending}</strong> Not Attending</div>
-        <div><strong>{report.stats.awaiting}</strong> Awaiting Response</div>
-      </div>
-
       <h2>Guests</h2>
       {report.rows.length === 0 ? (
         <p>No guests in this report.</p>

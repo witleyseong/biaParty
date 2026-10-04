@@ -49,12 +49,6 @@ export function buildReport(invitations, responses, scope) {
   return {
     scopeLabel: REPORT_SCOPES.find((s) => s.key === scope)?.label || '',
     rows,
-    stats: {
-      total: all.length,
-      attending: all.filter((row) => row.status === 'attending').length,
-      notAttending: all.filter((row) => row.status === 'not-attending').length,
-      awaiting: all.filter((row) => row.status === 'awaiting').length,
-    },
     food: {
       sandwich: tally(attending.map((row) => row.sandwich)),
       bread: tally(attending.map((row) => row.bread)),
