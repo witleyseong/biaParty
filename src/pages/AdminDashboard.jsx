@@ -5,6 +5,8 @@ import { subscribeInvitations, subscribeResponses, deleteInvitation } from '../l
 import StatusBadge, { getStatus } from '../components/StatusBadge.jsx';
 import InvitationFormModal from '../components/InvitationFormModal.jsx';
 import InvitationDetailModal from '../components/InvitationDetailModal.jsx';
+import PrintReport from '../components/PrintReport.jsx';
+import { REPORT_SCOPES, buildReport, downloadCsv, printReport } from '../lib/report.js';
 
 const FILTERS = [
   { key: 'all', label: 'All' },
@@ -32,6 +34,7 @@ export default function AdminDashboard() {
   const [editingInvitation, setEditingInvitation] = useState(null);
   const [detailInvitation, setDetailInvitation] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [reportScope, setReportScope] = useState('all');
 
   useEffect(() => {
     const unsubInvitations = subscribeInvitations((items) => {
@@ -90,6 +93,11 @@ export default function AdminDashboard() {
       .map((inv) => ({ inv, response: responses[inv.id] }))
       .filter(({ response }) => response && response.allergies && response.allergies.trim());
   }, [invitations, responses]);
+
+  const report = useMemo(
+    () => buildReport(invitations, responses, reportScope),
+    [invitations, responses, reportScope],
+  );
 
   async function handleDeleteConfirmed() {
     if (!deleteTarget) return;
@@ -155,6 +163,26 @@ export default function AdminDashboard() {
               />
               <button type="button" className="btn btn-primary btn-sm" onClick={() => setShowForm(true)}>
                 Create Invitation
+              </button>
+            </div>
+
+            <div className="report-bar">
+              <label htmlFor="report-scope">Report</label>
+              <select
+                id="report-scope"
+                className="report-select"
+                value={reportScope}
+                onChange={(e) => setReportScope(e.target.value)}
+              >
+                {REPORT_SCOPES.map((s) => (
+                  <option key={s.key} value={s.key}>{s.label}</option>
+                ))}
+              </select>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => printReport(reportScope)}>
+                Download PDF
+              </button>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => downloadCsv(report, reportScope)}>
+                Download Excel (CSV)
               </button>
             </div>
 
@@ -285,6 +313,8 @@ export default function AdminDashboard() {
           </>
         )}
       </div>
+
+      <PrintReport report={report} />
 
       {showForm && (
         <InvitationFormModal
